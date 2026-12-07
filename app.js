@@ -76,17 +76,35 @@ const giftData = {
     money: false
   },
   2: {
-    photo: 'assets/gift-two-kids.png',
+    photo: 'assets/gift-two-kids.jpg',
     alt: '벚꽃 아래 함께 있는 어린 세 남매의 사진',
     caption: 'OUR MEMORY · 02',
     suspense: '그리고 두 번째 선물은…',
-    title: '쇼핑 상품권 ♡',
-    copy: '마음에 두셨던 것이 있다면<br>기분 좋게 골라주세요!',
+    title: '원하는 선물 쿠폰♡',
+    copy: '갖고싶었던 선물이 있다면<br>마음껏 골라주세요!!',
     sender: '가은 · 고은 · 현우',
     number: 'COUPON NO. 02',
     money: true
   }
 };
+
+const preloadedImages = [];
+function preloadAssets(urls) {
+  urls.forEach(url => {
+    const img = new Image();
+    img.src = url;
+    if (img.decode) img.decode().catch(() => {});
+    preloadedImages.push(img);
+  });
+}
+
+if (document.readyState === 'complete') {
+  preloadAssets(['assets/gift-one.jpg', 'assets/gift-two-kids.jpg', 'assets/family.jpg']);
+} else {
+  window.addEventListener('load', () => {
+    preloadAssets(['assets/gift-one.jpg', 'assets/gift-two-kids.jpg', 'assets/family.jpg']);
+  }, { once: true });
+}
 
 function openGift(index) {
   const data = giftData[index];
